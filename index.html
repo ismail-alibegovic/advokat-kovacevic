@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advokatski ured Emir Kovačević — Sarajevo</title>
+<meta name="description" content="Advokatski ured Emir Kovačević, Sarajevo. Osnovan 1999. Licenciran za zastupanje pravnih i fizičkih lica pred svim sudovima u BiH.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ===================== DESIGN TOKENS ===================== */
+  :root {
+    --burgundy: #5C1A1B;
+    --burgundy-deep: #3F1011;
+    --burgundy-soft: #7A2128;
+    --cream: #F5F0E6;
+    --paper: #FAF6EE;
+    --paper-warm: #F0E9DA;
+    --gold: #B8935A;
+    --gold-deep: #9A7B43;
+    --gold-light: #D4B888;
+    --ink: #1F1A17;
+    --ink-soft: #5C544D;
+    --rule: #D9CFC0;
+    --rule-faint: #E8DFD0;
+    --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --max-w: 1280px;
+    --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  /* ===================== RESET ===================== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--sans);
+    font-weight: 300;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    font-size: 16px;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  ::selection { background: var(--burgundy); color: var(--paper); }
+
+  /* ===================== TYPOGRAPHY ===================== */
+  .display {
+    font-family: var(--serif);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .display-italic {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+  }
+  .section-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold);
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ===================== LAYOUT ===================== */
+  .container {
+    width: 100%;
+    max-width: var(--max-w);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  section { position: relative; }
+
+  /* ===================== NAV ===================== */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.1rem 0;
+    background: rgba(250, 246, 238, 0.82);
+    backdrop-filter: saturate(140%) blur(12px);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .4s ease, padding .4s ease, background .4s ease;
+  }
+  .nav.scrolled {
+    border-bottom-color: var(--rule);
+    padding: 0.75rem 0;
+    background: rgba(250, 246, 238, 0.94);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .brand-mark {
+    width: 42px; height: 42px;
+    border: 1px solid var(--burgundy);
+    color: var(--burgundy);
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+  .brand-text { line-height: 1.15; }
+  .brand-text .name {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--burgundy);
+    letter-spacing: 0.005em;
+  }
+  .brand-text .role {
+    font-size: 0.66rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+  .nav-actions { display: flex; align-items: center; gap: 1.5rem; }
+  .lang-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+  .lang-toggle button {
+    padding: 0.3rem 0.1rem;
+    color: var(--ink-soft);
+    transition: color .25s ease;
+    letter-spacing: 0.18em;
+  }
+  .lang-toggle button.active { color: var(--burgundy); }
+  .lang-toggle button:hover { color: var(--burgundy); }
+  .lang-toggle .sep { color: var(--rule); }
+
+  .nav-cta {
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--burgundy);
+    transition: background .3s ease, color .3s ease;
+  }
+  .nav-cta:hover { background: var(--burgundy); color: var(--paper); }
+
+  .menu-btn { display: none; }
+
+  /* Mobile menu */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: var(--paper);
+    padding: 6rem var(--gutter) 3rem;
+    transform: translateY(-100%);
+    transition: transform .45s cubic-bezier(.4,0,.2,1);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .mobile-menu.open { transform: translateY(0); }
+  .mobile-menu a {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--burgundy);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1rem;
+  }
+
+  /* ===================== HERO ===================== */
+  .hero {
+    min-height: 100vh;
+    padding: 9rem 0 4rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 45%; height: 100%;
+    background: linear-gradient(180deg, var(--paper-warm) 0%, var(--paper) 100%);
+    opacity: 0.7;
+  }
+  .hero-column-art {
+    position: absolute;
+    right: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(180px, 22vw, 320px);
+    height: 70%;
+    opacity: 0.5;
+    z-index: 1;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+  }
+  .hero-eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .hero-eyebrow-row .line {
+    flex: 0 0 60px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: var(--burgundy-deep);
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 .italic {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--burgundy);
+  }
+  .hero-subtitle {
+    font-family: var(--serif);
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    font-style: italic;
+    color: var(--gold-deep);
+    margin-bottom: 2.25rem;
+    letter-spacing: 0.04em;
+  }
+  .hero-tagline {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 540px;
+    margin-bottom: 3rem;
+    line-height: 1.7;
+  }
+  .hero-ctas {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--burgundy);
+    color: var(--paper);
+    padding: 1rem 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: background .3s ease, transform .3s ease;
+  }
+  .btn-primary:hover { background: var(--burgundy-deep); transform: translateY(-2px); }
+  .btn-primary svg { transition: transform .3s ease; }
+  .btn-primary:hover svg { transform: translateX(4px); }
+  .btn-ghost {
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    border-bottom: 1px solid var(--burgundy);
+    padding-bottom: 0.35rem;
+    transition: color .3s ease, border-color .3s ease;
+  }
+  .btn-ghost:hover { color: var(--gold-deep); border-color: var(--gold-deep); }
+
+  .hero-meta {
+    position: absolute;
+    bottom: 2.5rem;
+    left: var(--gutter);
+    right: var(--gutter);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 2;
+    gap: 2rem;
+  }
+  .hero-meta-item {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .hero-meta-item strong {
+    display: block;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--burgundy);
+    letter-spacing: 0;
+    text-transform: none;
+    margin-bottom: 0.2rem;
+  }
+  .hero-scroll-cue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .hero-scroll-cue .bar {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  /* ===================== SECTION SCAFFOLD ===================== */
+  .section {
+    padding: clamp(5rem, 10vw, 8rem) 0;
+  }
+  .section-head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .section-head-row {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1.05;
+    color: var(--burgundy-deep);
+    letter-spacing: -0.01em;
+  }
+  .section-head .lede {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--ink-soft);
+    max-width: 620px;
+    line-height: 1.5;
+  }
+
+  /* ===================== ABOUT ===================== */
+  .about {
+    background: var(--paper);
+    border-top: 1px solid var(--rule-faint);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .about-aside {
+    position: sticky;
+    top: 7rem;
+  }
+  .about-portrait {
+    position: relative;
+    overflow: hidden;
+    background: var(--paper-warm);
+  }
+  .about-portrait .frame {
+    position: relative;
+    padding: 14px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .about-portrait .img-wrap {
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    background: var(--burgundy-deep);
+  }
+  .about-portrait .img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+    filter: grayscale(0.15) contrast(1.02);
+    transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .8s ease;
+  }
+  .about-portrait:hover .img-wrap img {
+    transform: scale(1.03);
+    filter: grayscale(0) contrast(1.04);
+  }
+  .about-portrait .img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(63,16,17,0.45) 100%);
+    pointer-events: none;
+  }
+  .portrait-meta {
+    position: relative;
+    padding: 1.25rem 0.5rem 0.5rem;
+    border-top: 1px solid var(--rule);
+    margin-top: 14px;
+  }
+  .portrait-meta .name {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: var(--burgundy-deep);
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  .portrait-meta .role {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .about-body p {
+    font-size: 1.05rem;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    line-height: 1.75;
+  }
+  .about-body p:first-of-type::first-letter {
+    font-family: var(--serif);
+    font-size: 4rem;
+    font-weight: 500;
+    float: left;
+    line-height: 0.9;
+    margin: 0.2rem 0.75rem 0 0;
+    color: var(--burgundy);
+  }
+  .about-body .pullquote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.45rem;
+    color: var(--burgundy);
+    border-left: 2px solid var(--gold);
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    margin: 2.5rem 0;
+    line-height: 1.4;
+  }
+  .values-list {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .values-list li {
+    list-style: none;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .values-list .num {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.95rem;
+    min-width: 1.5rem;
+  }
+  .values-list .val-name {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--burgundy-deep);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+  .values-list .val-desc {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* ===================== PRACTICE AREAS ===================== */
+  .practice {
+    background: var(--cream);
+    border-top: 1px solid var(--rule-faint);
+    border-bottom: 1px solid var(--rule-faint);
+  }
+  .practice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
+  .practice-card {
+    background: var(--paper);
+    padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 2.5vw, 2.25rem);
+    position: relative;
+    transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--rule-faint);
+    overflow: hidden;
+  }
+  .practice-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .practice-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -22px rgba(63, 16, 17, 0.28);
+    border-color: var(--gold-light);
+  }
+  .practice-card:hover::before { transform: scaleX(1); }
+  .practice-card .pc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule-faint);
+  }
+  .practice-card .pc-num {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold);
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+  }
+  .practice-card .pc-icon {
+    width: 36px;
+    height: 36px;
+    color: var(--burgundy);
+    transition: color .35s ease, transform .5s ease;
+  }
+  .practice-card:hover .pc-icon {
+    color: var(--gold-deep);
+    transform: rotate(-4deg);
+  }
+  .practice-card h3 {
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 2vw, 1.55rem);
+    font-weight: 500;
+    color: var(--burgundy-deep);
+    margin-bottom: 0.85rem;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+  }
+  .practice-card p {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-top: auto;
+  }
+
+  /* ===================== WHY US ===================== */
+  .why {
+    background: var(--burgundy-deep);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+  .why::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(184,147,90,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(184,147,90,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .why .section-head h2 { color: var(--paper); }
+  .why .section-head .lede { color: rgba(245,240,230,0.75); }
+  .why .section-head .eyebrow { color: var(--gold-light); }
+  .why .section-num { color: var(--gold-light); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: clamp(2rem, 4vw, 3.5rem);
+    position: relative;
+    z-index: 1;
+  }
+  .why-item {
+    border-top: 1px solid rgba(212,184,136,0.3);
+    padding-top: 1.5rem;
+  }
+  .why-item .num {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+  .why-item h3 {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--paper);
+    margin-bottom: 0.85rem;
+    line-height: 1.15;
+  }
+  .why-item p {
+    font-size: 0.95rem;
+    color: rgba(245,240,230,0.72);
+    line-height: 1.65;
+  }
+
+  /* ===================== CONTACT ===================== */
+  .contact {
+    background: var(--paper);
+    border-top: 1px solid var(--rule-faint);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .contact-info { padding-right: 1rem; }
+  .contact-block {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .contact-block:last-child { border-bottom: none; }
+  .contact-block .label {
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 0.65rem;
+    font-weight: 500;
+  }
+  .contact-block .value {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: var(--burgundy-deep);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .contact-block .value a {
+    transition: color .25s ease;
+  }
+  .contact-block .value a:hover { color: var(--gold-deep); }
+  .contact-block .sub {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-top: 0.3rem;
+  }
+
+  .contact-form-wrap {
+    background: var(--paper-warm);
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    border: 1px solid var(--rule);
+  }
+  .contact-form-wrap h3 {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--burgundy-deep);
+    margin-bottom: 0.5rem;
+  }
+  .contact-form-wrap .form-note {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.75rem;
+    font-style: italic;
+    font-family: var(--serif);
+  }
+  .form-row {
+    margin-bottom: 1.5rem;
+  }
+  .form-row.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .form-row label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  .form-row input,
+  .form-row textarea,
+  .form-row select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.6rem 0;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--ink);
+    transition: border-color .3s ease;
+  }
+  .form-row input:focus,
+  .form-row textarea:focus,
+  .form-row select:focus {
+    outline: none;
+    border-bottom-color: var(--burgundy);
+  }
+  .form-row textarea {
+    resize: vertical;
+    min-height: 90px;
+    font-family: var(--sans);
+  }
+  .form-submit {
+    margin-top: 0.5rem;
+    background: var(--burgundy);
+    color: var(--paper);
+    padding: 1rem 2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: background .3s ease;
+    width: 100%;
+  }
+  .form-submit:hover { background: var(--burgundy-deep); }
+
+  .map-wrap {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    border: 1px solid var(--rule);
+    position: relative;
+  }
+  .map-wrap iframe {
+    width: 100%;
+    height: 380px;
+    border: 0;
+    display: block;
+    filter: grayscale(0.3) sepia(0.08);
+  }
+
+  /* ===================== FOOTER ===================== */
+  .footer {
+    background: var(--burgundy-deep);
+    color: rgba(245,240,230,0.7);
+    padding: 4rem 0 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand .name {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    color: var(--paper);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+  .footer-brand .tag {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+  }
+  .footer-brand p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    max-width: 380px;
+  }
+  .footer-col h4 {
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li {
+    font-size: 0.9rem;
+    margin-bottom: 0.55rem;
+    line-height: 1.5;
+  }
+  .footer-col a { transition: color .25s ease; }
+  .footer-col a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(212,184,136,0.2);
+    padding-top: 1.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+  .footer-bottom .est {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  /* ===================== SCROLL ANIMATIONS ===================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal.d1 { transition-delay: .1s; }
+  .reveal.d2 { transition-delay: .2s; }
+  .reveal.d3 { transition-delay: .3s; }
+  .reveal.d4 { transition-delay: .4s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 1100px) {
+    .practice-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-aside { position: static; }
+    .about-portrait { max-width: 380px; margin-inline: 0; }
+    .about-portrait .frame { padding: 12px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-column-art { opacity: 0.22; right: -8%; width: clamp(150px, 26vw, 240px); }
+    .contact-info { padding-right: 0; }
+    .map-wrap iframe { height: 320px; }
+  }
+  @media (max-width: 720px) {
+    :root { --gutter: 1.25rem; }
+    .section { padding: 4rem 0; }
+    .nav { padding: 0.85rem 0; }
+    .nav-cta { display: none; }
+    .lang-toggle { font-size: 0.68rem; gap: 0.35rem; }
+    .lang-toggle button { padding: 0.25rem 0.05rem; }
+    .brand-mark { width: 38px; height: 38px; font-size: 1.05rem; }
+    .brand-text .name { font-size: 0.92rem; }
+    .brand-text .role { font-size: 0.58rem; letter-spacing: 0.18em; }
+    .menu-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 0.5rem;
+      margin-left: 0.25rem;
+    }
+    .menu-btn span {
+      width: 22px;
+      height: 1.5px;
+      background: var(--burgundy);
+      transition: transform .3s ease, opacity .3s ease;
+    }
+    .menu-btn.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .menu-btn.open span:nth-child(2) { opacity: 0; }
+    .menu-btn.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-menu { padding: 5.5rem 1.25rem 3rem; }
+    .mobile-menu a { font-size: 1.75rem; padding-bottom: 0.85rem; }
+    .hero { min-height: auto; padding: 7.5rem 0 4rem; }
+    .hero-eyebrow-row { margin-bottom: 2rem; }
+    .hero-eyebrow-row .line { flex-basis: 40px; }
+    .hero-subtitle { margin-bottom: 1.75rem; }
+    .hero-tagline { font-size: 0.98rem; margin-bottom: 2.25rem; }
+    .hero-ctas { gap: 1.25rem; }
+    .btn-primary { padding: 0.9rem 1.6rem; font-size: 0.74rem; }
+    .btn-ghost { font-size: 0.74rem; }
+    .hero-meta {
+      position: static;
+      margin-top: 3rem;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .hero-meta-item { font-size: 0.62rem; letter-spacing: 0.16em; }
+    .hero-meta-item strong { font-size: 1.15rem; }
+    .hero-meta-item:last-child { text-align: right; }
+    .hero-scroll-cue { display: none; }
+    .section-head { margin-bottom: 2.5rem; }
+    .section-head-row { flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.25rem; }
+    .section-head h2 { font-size: clamp(1.8rem, 8vw, 2.4rem); }
+    .section-head .lede { font-size: 1.05rem; }
+    .practice-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .practice-card { padding: 1.75rem 1.4rem; }
+    .practice-card .pc-head { margin-bottom: 1.25rem; padding-bottom: 0.85rem; }
+    .practice-card .pc-icon { width: 32px; height: 32px; }
+    .practice-card h3 { font-size: 1.35rem; }
+    .about-portrait { max-width: 280px; }
+    .about-body p { font-size: 0.98rem; }
+    .about-body p:first-of-type::first-letter { font-size: 3rem; }
+    .about-body .pullquote { font-size: 1.2rem; padding-left: 1.1rem; margin: 1.75rem 0; }
+    .values-list .val-name { font-size: 1.1rem; }
+    .values-list .val-desc { font-size: 0.88rem; }
+    .why-item h3 { font-size: 1.35rem; }
+    .why-item p { font-size: 0.9rem; }
+    .contact-block .value { font-size: 1.15rem; }
+    .contact-form-wrap { padding: 1.5rem 1.25rem; }
+    .contact-form-wrap h3 { font-size: 1.35rem; }
+    .footer { padding: 3rem 0 1.75rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; margin-bottom: 2rem; }
+    .form-row.two-col { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 0.75rem; font-size: 0.72rem; text-align: left; }
+    .map-wrap iframe { height: 260px; }
+  }
+  @media (max-width: 480px) {
+    :root { --gutter: 1.1rem; }
+    .hero h1 { font-size: clamp(2.4rem, 14vw, 3.2rem); }
+    .brand-text .name { font-size: 0.85rem; max-width: 140px; }
+    .brand-text .role { font-size: 0.54rem; }
+    .brand-mark { width: 34px; height: 34px; font-size: 0.95rem; }
+    .hero-meta-item strong { font-size: 1rem; }
+    .hero-meta-item { font-size: 0.55rem; }
+    .section-head h2 { font-size: 1.7rem; }
+    .practice-card { padding: 1.5rem 1.15rem; }
+    .practice-card .pc-head { margin-bottom: 1rem; padding-bottom: 0.75rem; }
+    .contact-form-wrap { padding: 1.25rem 1rem; }
+    .form-submit { padding: 0.9rem 1.5rem; font-size: 0.72rem; }
+  }
+  @media (max-width: 360px) {
+    .brand-text .role { display: none; }
+    .hero h1 { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVIGATION ===================== -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand" aria-label="Advokatski ured Emir Kovačević">
+      <div class="brand-mark">EK</div>
+      <div class="brand-text">
+        <div class="name" data-bos="Advokatski ured Emir Kovačević" data-eng="Law Office Emir Kovačević">Advokatski ured Emir Kovačević</div>
+        <div class="role" data-bos="Sarajevo • Od 1999." data-eng="Sarajevo • Since 1999">Sarajevo • Od 1999.</div>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <div class="lang-toggle" role="group" aria-label="Jezik / Language">
+        <button data-lang="bos" class="active" aria-pressed="true">BOS</button>
+        <span class="sep">/</span>
+        <button data-lang="eng" aria-pressed="false">ENG</button>
+      </div>
+      <a href="#kontakt" class="nav-cta" data-bos="Konsultacije" data-eng="Consultation">Konsultacije</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Meni" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#o-advokatu" data-bos="O advokatu" data-eng="About">O advokatu</a>
+  <a href="#oblasti" data-bos="Oblasti prava" data-eng="Practice Areas">Oblasti prava</a>
+  <a href="#zasto-mi" data-bos="Zašto mi" data-eng="Why Us">Zašto mi</a>
+  <a href="#kontakt" data-bos="Kontakt" data-eng="Contact">Kontakt</a>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+
+  <!-- Architectural line illustration: classical column -->
+  <svg class="hero-column-art" viewBox="0 0 200 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Capital -->
+    <path d="M40 30 L160 30 L160 45 L150 45 L150 55 L50 55 L50 45 L40 45 Z" stroke="#5C1A1B" stroke-width="1.2"/>
+    <path d="M30 55 L170 55 L170 70 L30 70 Z" stroke="#5C1A1B" stroke-width="1.2"/>
+    <!-- Abacus -->
+    <path d="M35 70 L165 70 L165 78 L35 78 Z" stroke="#5C1A1B" stroke-width="1.2"/>
+    <!-- Volutes (scrolls) -->
+    <path d="M50 78 Q35 85 50 95 Q65 85 50 78" stroke="#5C1A1B" stroke-width="1"/>
+    <path d="M150 78 Q165 85 150 95 Q135 85 150 78" stroke="#5C1A1B" stroke-width="1"/>
+    <!-- Shaft with flutes -->
+    <line x1="60" y1="95" x2="60" y2="340" stroke="#5C1A1B" stroke-width="0.7"/>
+    <line x1="75" y1="95" x2="75" y2="340" stroke="#5C1A1B" stroke-width="0.7"/>
+    <line x1="90" y1="95" x2="90" y2="340" stroke="#5C1A1B" stroke-width="0.7"/>
+    <line x1="100" y1="95" x2="100" y2="340" stroke="#5C1A1B" stroke-width="0.7"/>
+    <line x1="110" y1="95" x2="110" y2="340" stroke="#5C1A1B" stroke-width="0.7"/>
+    <line x1="125" y1="95" x2="125" y2="340" stroke="#5C1A1B" stroke-width="0.7"/>
+    <line x1="140" y1="95" x2="140" y2="340" stroke="#5C1A1B" stroke-width="0.7"/>
+    <!-- Shaft outline -->
+    <line x1="55" y1="95" x2="55" y2="340" stroke="#5C1A1B" stroke-width="1.2"/>
+    <line x1="145" y1="95" x2="145" y2="340" stroke="#5C1A1B" stroke-width="1.2"/>
+    <!-- Base -->
+    <path d="M50 340 L150 340 L150 350 L160 350 L160 365 L40 365 L40 350 L50 350 Z" stroke="#5C1A1B" stroke-width="1.2"/>
+    <line x1="30" y1="365" x2="170" y2="365" stroke="#5C1A1B" stroke-width="1.5"/>
+    <!-- Plinth -->
+    <line x1="25" y1="375" x2="175" y2="375" stroke="#5C1A1B" stroke-width="2"/>
+  </svg>
+
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-eyebrow-row reveal">
+        <span class="line"></span>
+        <span class="eyebrow" data-bos="Advokatski ured • Sarajevo" data-eng="Law Office • Sarajevo">Advokatski ured • Sarajevo</span>
+      </div>
+
+      <h1 class="reveal d1">
+        Emir<br><span class="italic">Kovačević</span>
+      </h1>
+
+      <div class="hero-subtitle reveal d2" data-bos="Advokat • Sarajevo" data-eng="Attorney • Sarajevo">Advokat • Sarajevo</div>
+
+      <p class="hero-tagline reveal d3" data-bos="Više od dvije decenije pouzdanog pravnog zastupanja pred sudovima širom Bosne i Hercegovine. Riječ, iskustvo i precizan savjet — na čemu počiva svako trajno povjerenje." data-eng="More than two decades of trusted legal representation before courts across Bosnia and Herzegovina. The word, the experience, and precise counsel — on which every lasting trust is built.">Više od dvije decenije pouzdanog pravnog zastupanja pred sudovima širom Bosne i Hercegovine. Riječ, iskustvo i precizan savjet — na čemu počiva svako trajno povjerenje.</p>
+
+      <div class="hero-ctas reveal d4">
+        <a href="#kontakt" class="btn-primary">
+          <span data-bos="Zakažite konsultacije" data-eng="Schedule a consultation">Zakažite konsultacije</span>
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg>
+        </a>
+        <a href="#o-advokatu" class="btn-ghost" data-bos="Upoznajte advokata" data-eng="Meet the attorney">Upoznajte advokata</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-meta">
+    <div class="hero-meta-item reveal d2">
+      <strong>1999</strong>
+      <span data-bos="Godina osnivanja" data-eng="Established">Godina osnivanja</span>
+    </div>
+    <div class="hero-scroll-cue reveal d4">
+      <span data-bos="Listaj" data-eng="Scroll">Listaj</span>
+      <span class="bar"></span>
+    </div>
+    <div class="hero-meta-item reveal d3" style="text-align:right">
+      <strong>25+</strong>
+      <span data-bos="Godina prakse" data-eng="Years of practice">Godina prakse</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== O ADVOKATU ===================== -->
+<section class="section about" id="o-advokatu">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head-row">
+        <span class="section-num">01</span>
+        <span class="eyebrow" data-bos="O advokatu" data-eng="About">O advokatu</span>
+      </div>
+      <h2 data-bos="Praksa utemeljena na povjerenju i kontinuitetu" data-eng="A practice grounded in trust and continuity">Praksa utemeljena na povjerenju i kontinuitetu</h2>
+      <p class="lede" data-bos="Od februara 1999. godine, advokatski ured Emira Kovačevića pruža pravnu pomoć fizičkim i pravnim licima pred svim sudovima u Bosni i Hercegovini." data-eng="Since February 1999, the law office of Emir Kovačević has provided legal assistance to natural and legal persons before all courts in Bosnia and Herzegovina.">Od februara 1999. godine, advokatski ured Emira Kovačevića pruža pravnu pomoć fizičkim i pravnim licima pred svim sudovima u Bosni i Hercegovini.</p>
+    </div>
+
+    <div class="about-grid">
+      <aside class="about-aside reveal">
+        <div class="about-portrait">
+          <div class="frame">
+            <div class="img-wrap">
+              <img src="advokat-emir-kovacevic.jpg" alt="Emir Kovačević, advokat — Sarajevo" loading="lazy" decoding="async">
+            </div>
+            <div class="portrait-meta">
+              <div class="name">Emir Kovačević</div>
+              <div class="role" data-bos="Advokat • Sarajevo" data-eng="Attorney • Sarajevo">Advokat • Sarajevo</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="about-body reveal d1">
+        <p data-bos="Advokatski ured Emir Kovačević osnovan je u februaru 1999. godine u Sarajevu i od tada kontinuirano pruža pravne usluge fizičkim i pravnim licima. Kancelarija je licencirana za zastupanje pred svim sudovima u Bosni i Hercegovini, sa posebnim osloncem na imovinsko-pravne predmete i predmete iz oblasti ljudskih prava." data-eng="The law office of Emir Kovačević was founded in February 1999 in Sarajevo and has since continuously provided legal services to natural and legal persons. The office is licensed to represent clients before all courts in Bosnia and Herzegovina, with a particular focus on property-law matters and human rights cases.">Advokatski ured Emir Kovačević osnovan je u februaru 1999. godine u Sarajevu i od tada kontinuirano pruža pravne usluge fizičkim i pravnim licima. Kancelarija je licencirana za zastupanje pred svim sudovima u Bosni i Hercegovini, sa posebnim osloncem na imovinsko-pravne predmete i predmete iz oblasti ljudskih prava.</p>
+
+        <p data-bos="U javnosti je advokat Kovačević prepoznatljiv po zastupanju u imovinsko-pravnim sporovima — uključujući restituciju, povrat imovine i pitanja vlasničkih odnosa — te po predmetima iz oblasti ljudskih prava, uključujući zastupanje povratnika i pro bono inicijative ostvarene kroz Advokatsku komoru BiH." data-eng="In the public sphere, attorney Kovačević is recognized for representation in property-law disputes — including restitution, property return, and ownership relations — as well as for human rights cases, including representation of returnees and pro bono initiatives carried out through the Bar Association of BiH.">U javnosti je advokat Kovačević prepoznatljiv po zastupanju u imovinsko-pravnim sporovima — uključujući restituciju, povrat imovine i pitanja vlasničkih odnosa — te po predmetima iz oblasti ljudskih prava, uključujući zastupanje povratnika i pro bono inicijative ostvarene kroz Advokatsku komoru BiH.</p>
+
+        <blockquote class="pullquote" data-bos="„Pravo nije zanat sjećanja na članke — to je obaveza prema čovjeku koji ti je povjerio svoj predmet." data-eng="“Law is not a craft of memorizing articles — it is an obligation to the person who has entrusted you with their case.”">„Pravo nije zanat sjećanja na članke — to je obaveza prema čovjeku koji ti je povjerio svoj predmet."</blockquote>
+
+        <p data-bos="Tokom više od dvije decenije rada, kancelarija je njegovala pristup u kojem pravni savjet nije cilj sam po sebi — on je sredstvo da klijent donese jasnu, ekonomski i životno utemeljenu odluku. Svaki predmet se vodi uz poštovanje procedure, transparentnu komunikaciju i jasnu procjenu izgleda, bez nerealnih obećanja." data-eng="Over more than two decades of practice, the office has cultivated an approach in which legal advice is not an end in itself — it is a means for the client to make a clear, economically and personally grounded decision. Every case is handled with respect for procedure, transparent communication, and a candid assessment of prospects, without unrealistic promises.">Tokom više od dvije decenije rada, kancelarija je njegovala pristup u kojem pravni savjet nije cilj sam po sebi — on je sredstvo da klijent donese jasnu, ekonomski i životno utemeljenu odluku. Svaki predmet se vodi uz poštovanje procedure, transparentnu komunikaciju i jasnu procjenu izgleda, bez nerealnih obećanja.</p>
+
+        <ul class="values-list">
+          <li>
+            <span class="num">i.</span>
+            <div>
+              <span class="val-name" data-bos="Poštenje" data-eng="Integrity">Poštenje</span>
+              <span class="val-desc" data-bos="Iskrena procjena izgleda i transparentna komunikacija od prve konsultacije do pravosnažne odluke." data-eng="A candid assessment of prospects and transparent communication from the first consultation through to the final ruling.">Iskrena procjena izgleda i transparentna komunikacija od prve konsultacije do pravosnažne odluke.</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">ii.</span>
+            <div>
+              <span class="val-name" data-bos="Profesionalizam" data-eng="Professionalism">Profesionalizam</span>
+              <span class="val-desc" data-bos="Strogo poštovanje procedure, rokova i etičkih standarda advokatske profesije." data-eng="Strict adherence to procedure, deadlines, and the ethical standards of the legal profession.">Strogo poštovanje procedure, rokova i etičkih standarda advokatske profesije.</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">iii.</span>
+            <div>
+              <span class="val-name" data-bos="Kolegijalnost" data-eng="Collegiality">Kolegijalnost</span>
+              <span class="val-desc" data-bos="Suradnja sa sudovima, notarima i vještacima u duhu uzajamnog poštovanja i profesionalne odgovornosti." data-eng="Cooperation with courts, notaries, and expert witnesses in a spirit of mutual respect and professional responsibility.">Suradnja sa sudovima, notarima i vještacima u duhu uzajamnog poštovanja i profesionalne odgovornosti.</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">iv.</span>
+            <div>
+              <span class="val-name" data-bos="Brzina i jasnoća" data-eng="Speed and clarity">Brzina i jasnoća</span>
+              <span class="val-desc" data-bos="Praktičan, razumljiv savjet bez suvišnog formalizma — u roku u kojem klijent može reagovati." data-eng="Practical, comprehensible advice without unnecessary formalism — within a timeframe in which the client can respond.">Praktičan, razumljiv savjet bez suvišnog formalizma — u roku u kojem klijent može reagovati.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OBLASTI PRAVA ===================== -->
+<section class="section practice" id="oblasti">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head-row">
+        <span class="section-num">02</span>
+        <span class="eyebrow" data-bos="Oblasti prava" data-eng="Practice Areas">Oblasti prava</span>
+      </div>
+      <h2 data-bos="Oblasti u kojima zastupamo klijente" data-eng="Areas in which we represent clients">Oblasti u kojima zastupamo klijente</h2>
+      <p class="lede" data-bos="Opća praksa kancelarije obuhvata zastupanje pred svim sudovima u BiH, sa dugogodišnjim iskustvom u imovinsko-pravnim i građanskim predmetima." data-eng="The office's general practice covers representation before all courts in BiH, with long-standing experience in property and civil matters.">Opća praksa kancelarije obuhvata zastupanje pred svim sudovima u BiH, sa dugogodišnjim iskustvom u imovinsko-pravnim i građanskim predmetima.</p>
+    </div>
+
+    <div class="practice-grid">
+      <article class="practice-card reveal">
+        <div class="pc-head">
+          <span class="pc-num">i.</span>
+          <svg class="pc-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square">
+            <rect x="6" y="10" width="13" height="28"/>
+            <rect x="25" y="6" width="13" height="32"/>
+            <line x1="3" y1="38" x2="41" y2="38"/>
+            <line x1="3" y1="42" x2="41" y2="42"/>
+          </svg>
+        </div>
+        <h3 data-bos="Imovinsko pravo" data-eng="Property Law">Imovinsko pravo</h3>
+        <p data-bos="Povrat imovine, restitucija, vlasnički odnosi, zakup i sporovi oko nekretnina. Zastupanje u postupcima pred katastrom, sudovima i upravnim organima." data-eng="Property return, restitution, ownership relations, lease, and real estate disputes. Representation in proceedings before the cadastre, courts, and administrative bodies.">Povrat imovine, restitucija, vlasnički odnosi, zakup i sporovi oko nekretnina. Zastupanje u postupcima pred katastrom, sudovima i upravnim organima.</p>
+      </article>
+
+      <article class="practice-card reveal d1">
+        <div class="pc-head">
+          <span class="pc-num">ii.</span>
+          <svg class="pc-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square">
+            <path d="M22 4 L36 10 V22 C36 30 30 36 22 40 C14 36 8 30 8 22 V10 Z"/>
+            <line x1="22" y1="14" x2="22" y2="26"/>
+            <line x1="16" y1="20" x2="28" y2="20"/>
+          </svg>
+        </div>
+        <h3 data-bos="Građansko pravo" data-eng="Civil Law">Građansko pravo</h3>
+        <p data-bos="Ugovorni i obligacioni odnosi, naknada štete, nasljeđivanje, porodični i radni sporovi. Priprema i pregovori ugovora, te zastupanje u parničnim postupcima." data-eng="Contractual and obligation relations, damages, inheritance, family, and labor disputes. Contract drafting and negotiation, and representation in litigation.">Ugovorni i obligacioni odnosi, naknada štete, nasljeđivanje, porodični i radni sporovi. Priprema i pregovori ugovora, te zastupanje u parničnim postupcima.</p>
+      </article>
+
+      <article class="practice-card reveal d2">
+        <div class="pc-head">
+          <span class="pc-num">iii.</span>
+          <svg class="pc-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square">
+            <line x1="22" y1="6" x2="22" y2="10"/>
+            <line x1="6" y1="10" x2="38" y2="10"/>
+            <line x1="14" y1="10" x2="14" y2="38"/>
+            <line x1="30" y1="10" x2="30" y2="38"/>
+            <line x1="6" y1="38" x2="38" y2="38"/>
+            <path d="M10 16 L18 16 M10 22 L18 22 M10 28 L18 28"/>
+            <path d="M26 16 L34 16 M26 22 L34 22 M26 28 L34 28"/>
+          </svg>
+        </div>
+        <h3 data-bos="Zastupanje pred sudom" data-eng="Court Representation">Zastupanje pred sudom</h3>
+        <p data-bos="Licencirano zastupanje fizičkih i pravnih lica pred svim sudovima u BiH — općinski, kantonalni, federalni i institucije na državnom nivou, u prvostepenim i drugostepenim postupcima." data-eng="Licensed representation of natural and legal persons before all courts in BiH — municipal, cantonal, entity-level, and state-level institutions, in first-instance and second-instance proceedings.">Licencirano zastupanje fizičkih i pravnih lica pred svim sudovima u BiH — općinski, kantonalni, federalni i institucije na državnom nivou, u prvostepenim i drugostepenim postupcima.</p>
+      </article>
+
+      <article class="practice-card reveal d3">
+        <div class="pc-head">
+          <span class="pc-num">iv.</span>
+          <svg class="pc-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square">
+            <circle cx="22" cy="22" r="14"/>
+            <path d="M22 8 V36 M8 22 H36"/>
+            <path d="M14 14 Q22 18 30 14 M14 30 Q22 26 30 30"/>
+          </svg>
+        </div>
+        <h3 data-bos="Ljudska prava" data-eng="Human Rights">Ljudska prava</h3>
+        <p data-bos="Zastupanje povratnika i ranjenih lica, postupci pred Ustavnim sudom BiH i Evropskim sudom za ljudska prava. Pro bono inicijative ostvarene kroz Advokatsku komoru BiH." data-eng="Representation of returnees and injured parties, proceedings before the Constitutional Court of BiH and the European Court of Human Rights. Pro bono initiatives carried out through the Bar Association of BiH.">Zastupanje povratnika i ranjenih lica, postupci pred Ustavnim sudom BiH i Evropskim sudom za ljudska prava. Pro bono inicijative ostvarene kroz Advokatsku komoru BiH.</p>
+      </article>
+
+      <article class="practice-card reveal d4">
+        <div class="pc-head">
+          <span class="pc-num">v.</span>
+          <svg class="pc-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square">
+            <path d="M12 8 H32 V36 H12 Z"/>
+            <line x1="16" y1="14" x2="28" y2="14"/>
+            <line x1="16" y1="20" x2="28" y2="20"/>
+            <line x1="16" y1="26" x2="24" y2="26"/>
+            <circle cx="33" cy="31" r="5"/>
+            <path d="M37 35 L41 39"/>
+          </svg>
+        </div>
+        <h3 data-bos="Pravni savjeti — fizička i pravna lica" data-eng="Legal Advisory — Natural & Legal Persons">Pravni savjeti — fizička i pravna lica</h3>
+        <p data-bos="Trajni pravni savjetodavni angažman za preduzeća i pojedince — od pregleda ugovora do strateških pravnih mišljenja u poslovnim i privatnim pitanjima." data-eng="Ongoing legal advisory engagement for businesses and individuals — from contract review to strategic legal opinions on commercial and private matters.">Trajni pravni savjetodavni angažman za preduzeća i pojedince — od pregleda ugovora do strateških pravnih mišljenja u poslovnim i privatnim pitanjima.</p>
+      </article>
+
+      <article class="practice-card reveal d4">
+        <div class="pc-head">
+          <span class="pc-num">vi.</span>
+          <svg class="pc-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square">
+            <rect x="8" y="10" width="28" height="26"/>
+            <line x1="8" y1="18" x2="36" y2="18"/>
+            <line x1="14" y1="24" x2="26" y2="24"/>
+            <line x1="14" y1="29" x2="22" y2="29"/>
+            <circle cx="12" cy="14" r="1.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3 data-bos="Upravni postupci" data-eng="Administrative Proceedings">Upravni postupci</h3>
+        <p data-bos="Zastupanje u upravnim postupcima i pred drugostepenim upravnim organima, žalbe na rješenja i priprema za upravne sporove pred kantonalnim i državnim sudovima." data-eng="Representation in administrative proceedings and before second-instance administrative bodies, appeals against decisions, and preparation for administrative disputes before cantonal and state courts.">Zastupanje u upravnim postupcima i pred drugostepenim upravnim organima, žalbe na rješenja i priprema za upravne sporove pred kantonalnim i državnim sudovima.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ZAŠTO MI ===================== -->
+<section class="section why" id="zasto-mi">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head-row">
+        <span class="section-num">03</span>
+        <span class="eyebrow" data-bos="Zašto mi" data-eng="Why Us">Zašto mi</span>
+      </div>
+      <h2 data-bos="Razlozi zbog kojih klijenti ostaju" data-eng="Reasons clients stay">Razlozi zbog kojih klijenti ostaju</h2>
+      <p class="lede" data-bos="Advokatska kancelarija ne prodaje marketing — ona prodaje povjerenje, dostupnost i rezultat ostvaren u skladu sa zakonom." data-eng="A law office does not sell marketing — it sells trust, accessibility, and results achieved in accordance with the law.">Advokatska kancelarija ne prodaje marketing — ona prodaje povjerenje, dostupnost i rezultat ostvaren u skladu sa zakonom.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <div class="num">01.</div>
+        <h3 data-bos="Dugogodišnje iskustvo" data-eng="Long-standing experience">Dugogodišnje iskustvo</h3>
+        <p data-bos="Kancelarija kontinuirano radi od 1999. godine. Preko dvije decenije pred sudovima u BiH znači poznavanje prakse, sudija i postupaka koje nijedan noviji ured ne može preskočiti." data-eng="The office has operated continuously since 1999. More than two decades before the courts of BiH means familiarity with practice, judges, and procedures that no newer firm can shortcut.">Kancelarija kontinuirano radi od 1999. godine. Preko dvije decenije pred sudovima u BiH znači poznavanje prakse, sudija i postupaka koje nijedan noviji ured ne može preskočiti.</p>
+      </div>
+
+      <div class="why-item reveal d1">
+        <div class="num">02.</div>
+        <h3 data-bos="Brzina odgovora" data-eng="Speed of response">Brzina odgovora</h3>
+        <p data-bos="Svaki predmet se prihvata uz jasan rok unutar kojeg klijent dobija odgovor. Pravni rokovi se ne pregovaraju — ali ni komunikacija ne smije čekati dane da bi se desila." data-eng="Every case is taken on with a clear deadline within which the client receives a response. Legal deadlines are not negotiable — but communication should not wait days to happen either.">Svaki predmet se prihvata uz jasan rok unutar kojeg klijent dobija odgovor. Pravni rokovi se ne pregovaraju — ali ni komunikacija ne smije čekati dane da bi se desila.</p>
+      </div>
+
+      <div class="why-item reveal d2">
+        <div class="num">03.</div>
+        <h3 data-bos="Jasnoća savjeta" data-eng="Clarity of counsel">Jasnoća savjeta</h3>
+        <p data-bos="Pravni savjet na jeziku koji klijent razumije. Bez suvišnog formalizma, bez skrivenih opasaka — klijent zna na čemu je i koja mu je sljedeća opcija." data-eng="Legal advice in language the client understands. Without unnecessary formalism, without hidden caveats — the client knows where they stand and what their next option is.">Pravni savjet na jeziku koji klijent razumije. Bez suvišnog formalizma, bez skrivenih opasaka — klijent zna na čemu je i koja mu je sljedeća opcija.</p>
+      </div>
+
+      <div class="why-item reveal d3">
+        <div class="num">04.</div>
+        <h3 data-bos="Dostupnost" data-eng="Accessibility">Dostupnost</h3>
+        <p data-bos="Kancelarija na centralnoj lokaciji u Sarajevu, na Skenderiji. Klijenti su dobrodošli i lično i putem telefona ili emaila — bez obzira radi li se o kratkom pitanju ili kompleksnom predmetu." data-eng="An office at a central Sarajevo location, on Skenderija. Clients are welcome in person and by phone or email — whether for a brief question or a complex case.">Kancelarija na centralnoj lokaciji u Sarajevu, na Skenderiji. Klijenti su dobrodošli i lično i putem telefona ili emaila — bez obzira radi li se o kratkom pitanju ili kompleksnom predmetu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== KONTAKT ===================== -->
+<section class="section contact" id="kontakt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head-row">
+        <span class="section-num">04</span>
+        <span class="eyebrow" data-bos="Kontakt" data-eng="Contact">Kontakt</span>
+      </div>
+      <h2 data-bos="Zakažite konsultacije" data-eng="Schedule a consultation">Zakažite konsultacije</h2>
+      <p class="lede" data-bos="Kancelarija se nalazi u centru Sarajeva, na Skenderiji. Prvi razgovor je prilika da razmijenite informacije i procijenite da li je ovaj ured pravi izbor za Vaš predmet." data-eng="The office is located in central Sarajevo, on Skenderija. The first conversation is an opportunity to exchange information and assess whether this office is the right choice for your case.">Kancelarija se nalazi u centru Sarajeva, na Skenderiji. Prvi razgovor je prilika da razmijenite informacije i procijenite da li je ovaj ured pravi izbor za Vaš predmet.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-block">
+          <div class="label" data-bos="Adresa" data-eng="Address">Adresa</div>
+          <div class="value">Skenderija 54<br>71000 Sarajevo<br>Bosna i Hercegovina</div>
+          <div class="sub" data-bos="Centar grada, blizu zgrade Skenderija" data-eng="City center, near the Skenderija building">Centar grada, blizu zgrade Skenderija</div>
+        </div>
+
+        <div class="contact-block">
+          <div class="label" data-bos="Telefon" data-eng="Telephone">Telefon</div>
+          <div class="value"><a href="tel:+38733216560">+387 33 216 560</a></div>
+          <div class="sub" data-bos="Fax: +387 33 219 146" data-eng="Fax: +387 33 219 146">Fax: +387 33 219 146</div>
+        </div>
+
+        <div class="contact-block">
+          <div class="label" data-bos="Email" data-eng="Email">Email</div>
+          <div class="value"><a href="mailto:info@advokatkovacevic.ba">info@advokatkovacevic.ba</a></div>
+          <div class="sub" data-bos="Odgovor u roku radnog dana" data-eng="Response within one business day">Odgovor u roku radnog dana</div>
+        </div>
+
+        <div class="contact-block">
+          <div class="label" data-bos="Radno vrijeme" data-eng="Office hours">Radno vrijeme</div>
+          <div class="value" data-bos="Pon — Pet, 09:00 — 17:00" data-eng="Mon — Fri, 09:00 — 17:00">Pon — Pet, 09:00 — 17:00</div>
+          <div class="sub" data-bos="Van radnog vremena po dogovoru" data-eng="Outside hours by appointment">Van radnog vremena po dogovoru</div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap reveal d1">
+        <h3 data-bos="Kontaktirajte nas" data-eng="Get in touch">Kontaktirajte nas</h3>
+        <p class="form-note" data-bos="Ova forma je dio demo prikaza — za stvarni kontakt koristite telefon ili email." data-eng="This form is part of a demo — for actual contact, please use the phone or email above.">Ova forma je dio demo prikaza — za stvarni kontakt koristite telefon ili email.</p>
+
+        <form onsubmit="event.preventDefault(); alert('Demo forma — kontaktirajte nas telefonom ili emailom.');">
+          <div class="form-row two-col">
+            <div>
+              <label for="f-name" data-bos="Ime" data-eng="Name">Ime</label>
+              <input type="text" id="f-name" name="name" autocomplete="name">
+            </div>
+            <div>
+              <label for="f-phone" data-bos="Telefon" data-eng="Phone">Telefon</label>
+              <input type="tel" id="f-phone" name="phone" autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="f-email" data-bos="Email" data-eng="Email">Email</label>
+            <input type="email" id="f-email" name="email" autocomplete="email">
+          </div>
+
+          <div class="form-row">
+            <label for="f-subject" data-bos="Predmet" data-eng="Subject">Predmet</label>
+            <select id="f-subject" name="subject">
+              <option data-bos="— odaberite —" data-eng="— select —">— odaberite —</option>
+              <option data-bos="Imovinsko pravo" data-eng="Property Law">Imovinsko pravo</option>
+              <option data-bos="Građansko pravo" data-eng="Civil Law">Građansko pravo</option>
+              <option data-bos="Zastupanje pred sudom" data-eng="Court Representation">Zastupanje pred sudom</option>
+              <option data-bos="Ljudska prava" data-eng="Human Rights">Ljudska prava</option>
+              <option data-bos="Opći pravni savjet" data-eng="General legal advice">Opći pravni savjet</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="f-msg" data-bos="Poruka" data-eng="Message">Poruka</label>
+            <textarea id="f-msg" name="message" rows="4"></textarea>
+          </div>
+
+          <button type="submit" class="form-submit" data-bos="Pošaljite upit" data-eng="Send inquiry">Pošaljite upit</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="map-wrap reveal">
+      <iframe
+        src="https://www.google.com/maps?q=Skenderija+54,+Sarajevo,+Bosna+i+Hercegovina&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Lokacija kancelarije — Skenderija 54, Sarajevo"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="name">Advokatski ured<br>Emir Kovačević</div>
+        <div class="tag" data-bos="Advokat • Sarajevo" data-eng="Attorney • Sarajevo">Advokat • Sarajevo</div>
+        <p data-bos="Licenciran za zastupanje pravnih i fizičkih lica pred svim sudovima u Bosni i Hercegovini. Kancelarija osnovana februara 1999. godine." data-eng="Licensed to represent legal and natural persons before all courts in Bosnia and Herzegovina. Office founded in February 1999.">Licenciran za zastupanje pravnih i fizičkih lica pred svim sudovima u Bosni i Hercegovini. Kancelarija osnovana februara 1999. godine.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-bos="Navigacija" data-eng="Navigation">Navigacija</h4>
+        <ul>
+          <li><a href="#o-advokatu" data-bos="O advokatu" data-eng="About">O advokatu</a></li>
+          <li><a href="#oblasti" data-bos="Oblasti prava" data-eng="Practice Areas">Oblasti prava</a></li>
+          <li><a href="#zasto-mi" data-bos="Zašto mi" data-eng="Why Us">Zašto mi</a></li>
+          <li><a href="#kontakt" data-bos="Kontakt" data-eng="Contact">Kontakt</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-bos="Kontakt" data-eng="Contact">Kontakt</h4>
+        <ul>
+          <li>Skenderija 54<br>71000 Sarajevo</li>
+          <li><a href="tel:+38733216560">+387 33 216 560</a></li>
+          <li><a href="mailto:info@advokatkovacevic.ba">info@advokatkovacevic.ba</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© <span id="year"></span> Advokatski ured Emir Kovačević. <span data-bos="Sva prava pridržana." data-eng="All rights reserved.">Sva prava pridržana.</span></div>
+      <div class="est" data-bos="Osnovano 1999. — Sarajevo" data-eng="Established 1999. — Sarajevo">Osnovano 1999. — Sarajevo</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============ YEAR ============ */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ============ NAV SCROLL STATE ============ */
+  const nav = document.getElementById('nav');
+  let ticking = false;
+  function onScroll(){
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        if (window.scrollY > 30) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ============ MOBILE MENU ============ */
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function toggleMenu(open){
+    menuBtn.classList.toggle('open', open);
+    mobileMenu.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  menuBtn.addEventListener('click', () => toggleMenu(!menuBtn.classList.contains('open')));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+  /* ============ SCROLL REVEAL ============ */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('in'));
+  }
+
+  /* ============ BILINGUAL TOGGLE ============ */
+  const langButtons = document.querySelectorAll('.lang-toggle button[data-lang]');
+  let currentLang = 'bos';
+
+  function setLang(lang){
+    if (lang === currentLang) return;
+    currentLang = lang;
+    document.documentElement.lang = lang === 'bos' ? 'bs' : 'en';
+
+    document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+      const txt = el.getAttribute('data-' + lang);
+      if (txt !== null) el.textContent = txt;
+    });
+
+    langButtons.forEach(b => {
+      const active = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    try { localStorage.setItem('ek-lang', lang); } catch(e){}
+  }
+
+  langButtons.forEach(b => {
+    b.addEventListener('click', () => setLang(b.getAttribute('data-lang')));
+  });
+
+  // Restore preference
+  try {
+    const saved = localStorage.getItem('ek-lang');
+    if (saved && saved !== currentLang) setLang(saved);
+  } catch(e){}
+
+  /* ============ SMOOTH ANCHOR (offset for fixed nav) ============ */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e){
+      const id = this.getAttribute('href');
+      if (id.length <= 1) return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - 70;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
